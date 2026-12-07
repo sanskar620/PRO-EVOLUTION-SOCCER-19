@@ -1,0 +1,70 @@
+## PSUEDOCODE FOR 12 
+start
+
+    input IP address
+    input prefix
+
+    if prefix < 1 OR prefix > 30
+        output "Enter a CIDR prefix between 1 and 30"
+        exit
+    end if
+
+    Convert IP address into integer
+
+    Calculate subnet mask using prefix
+
+    network = IP address AND subnet mask
+
+    input number of subnets
+
+    if number of subnets < 1 OR number of subnets > 100
+        output "Invalid number of subnets"
+        exit
+    end if
+
+    borrowed = 0
+
+    while 2^borrowed < number of subnets
+        borrowed = borrowed + 1
+    end while
+
+    newPrefix = prefix + borrowed
+
+    if newPrefix > 30
+        output "Too many subnets for usable host allocation"
+        exit
+    end if
+
+    blockSize = 2^(32 - newPrefix)
+
+    current = network
+
+    i = 0
+
+    while i < number of subnets
+
+        mask = Generate subnet mask using newPrefix
+
+        broadcast = current OR NOT mask
+
+        Convert current into dotted decimal format
+        Convert mask into dotted decimal format
+        Convert broadcast into dotted decimal format
+
+        output "Subnet Number", i + 1
+        output "Network Address", current
+        output "Subnet Mask", mask
+
+        firstIP = current + 1
+        lastIP = broadcast - 1
+
+        output "Usable Host Range", firstIP, lastIP
+        output "Broadcast Address", broadcast
+
+        current = current + blockSize
+
+        i = i + 1
+
+    end while
+
+exit
